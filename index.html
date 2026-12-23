@@ -7,6 +7,8 @@
 <meta name="description" content="Burn expiring, free or unlimited internet data intentionally. Downloads and discards bytes; nothing is stored.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://speed.cloudflare.com">
+<link rel="preconnect" href="https://cachefly.cachefly.net">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -124,6 +126,21 @@ button{font:inherit;cursor:pointer;color:inherit}
 .empty{color:var(--mut);font-size:16px;padding:8px 0 2px}
 footer{color:var(--mut);font-size:15px;line-height:1.65;text-align:center;padding:0 6px}
 @media(max-width:420px){.grid{grid-template-columns:repeat(3,1fr)}.opt{font-size:16px;padding:13px 4px}}
+
+/* v3 premium */
+body{background-size:160% 160%;animation:bgmove 18s ease-in-out infinite alternate}
+@keyframes bgmove{from{background-position:0% 0%}to{background-position:100% 60%}}
+.card{border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025));box-shadow:0 22px 55px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.09)}
+h1{font-size:clamp(36px,9vw,50px)}
+.flame{width:76px;height:76px}
+#startBtn{font-size:22px;padding:20px;border-radius:17px}
+.opt{border-radius:15px}
+.stat{border-radius:17px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(0,0,0,.3))}
+.ringWrap{filter:drop-shadow(0 0 26px rgba(22,199,132,.28))}
+#burnedBig{font-size:44px}
+.warn{border-radius:18px}
+.tab{font-size:18px;padding:14px}
+footer{font-size:15.5px}
 </style>
 </head>
 <body>
@@ -136,7 +153,7 @@ footer{color:var(--mut);font-size:15px;line-height:1.65;text-align:center;paddin
 <path fill="url(#fg)" d="M32 3c3 9-3 13-7 18-3.4 4.3-6 8.4-6 14a13 13 0 0 0 26 0c0-4-1.6-7.3-3.6-10.4-.9 2-2.3 3.7-4.2 4.9C38.6 20.6 37.5 10.5 32 3zM32 57a8.5 8.5 0 0 1-8.5-8.5c0-3.4 1.9-5.9 3.9-8.5C29.3 37.5 31 35.4 32 32c1 3.4 2.7 5.5 4.6 8 2 2.6 3.9 5.1 3.9 8.5A8.5 8.5 0 0 1 32 57z"/>
 </svg>
 <h1>Data Burner <span class="bn">· ডাটা বার্নার</span></h1>
-<p class="sub bn">মেয়াদ শেষ হতে যাওয়া, ফ্রি বা আনলিমিটেড ডাটা ইচ্ছা করে শেষ করুন — কিছুই সেভ হয় না।</p>
+<p class="sub bn">ফ্রি, মেয়াদ শেষ হতে যাওয়া বা আনলিমিটেড ডাটা — যত দ্রুত সম্ভব শেষ করুন। কিছুই সেভ হয় না, ফোনে জমাও থাকে না।</p>
 </header>
 
 <div class="warn bn">⚠️ শুধু ফ্রি, মেয়াদ শেষ হতে যাওয়া বা আনলিমিটেড ডাটায় ব্যবহার করুন। অন্য connection-এ অপারেটর ডাটার জন্য টাকা কাটলে ব্যালান্স শেষ হতে পারে, আর Wi-Fi-তে মাসের সীমা (FUP) থাকলে সীমা পার হলে স্পিড কমে যেতে পারে।</div>
@@ -168,7 +185,7 @@ footer{color:var(--mut);font-size:15px;line-height:1.65;text-align:center;paddin
 
 <div class="row2">
 <div>
-<div class="label"><span class="bn">সংযোগ</span> · Streams (Turbo)</div>
+<div class="label"><span class="bn">সংযোগ · যত বেশি তত দ্রুত</span> · Streams (Turbo)</div>
 <div class="streams" id="streamOpts"></div>
 </div>
 <div id="dots" aria-hidden="true"></div>
@@ -231,19 +248,23 @@ footer{color:var(--mut);font-size:15px;line-height:1.65;text-align:center;paddin
 <div id="histList"></div>
 </section>
 
-<footer class="bn">Cloudflare-এর পাবলিক speed-test সার্ভার থেকে ডাটা টেনে সাথে সাথে ফেলে দেওয়া হয়। ফোনে কিছুই জমা থাকে না, কোনো tracking নেই। ইতিহাস শুধু এই browser-এই থাকে।</footer>
+<footer class="bn">Cloudflare ও CacheFly-এর পাবলিক speed-test সার্ভার থেকে একসাথে অনেক সংযোগে ডাটা টেনে সাথে সাথে ফেলে দেওয়া হয়। সংযোগ যত বেশি, গতি তত বেশি হতে পারে — তবে আসল গতি আপনার connection-এর উপর নির্ভর করে। ফোনে কিছুই জমা থাকে না, কোনো tracking নেই। ইতিহাস শুধু এই browser-এই থাকে।</footer>
 </main>
 
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const ENDPOINT="https://speed.cloudflare.com/__down?bytes=50000000";
+const ENDPOINTS=[
+  ()=>"https://speed.cloudflare.com/__down?bytes=200000000&r="+Math.random().toString(36).slice(2),
+  ()=>"https://speed.cloudflare.com/__down?bytes=200000000&r="+Math.random().toString(36).slice(2),
+  ()=>"https://cachefly.cachefly.net/100mb.test?r="+Math.random().toString(36).slice(2)
+];
 const AMOUNTS=[["100 MB",100e6],["500 MB",500e6],["1 GB",1e9],["5 GB",5e9],["10 GB",10e9],["Unlimited",Infinity]];
 const TIMERS=[["1 min",60],["5 min",300],["10 min",600],["30 min",1800],["1 hour",3600],["Unlimited",Infinity]];
-const STREAM_COUNTS=[2,4,8,16];
+const STREAM_COUNTS=[4,8,16,32];
 const CIRC=2*Math.PI*96;
 
-let mode="amount",presetAmt=1e9,presetSec=300,customUnit="MB",streamCount=4,speedUnit="Mbps";
+let mode="amount",presetAmt=1e9,presetSec=300,customUnit="MB",streamCount=8,speedUnit="Mbps";
 let state="idle"; // idle | running | paused
 let burned=0,peak=0,speed=0,lastBytes=0,lastAt=0;
 let accumMs=0,segmentStart=0,tickTimer=null,graphTick=0;
@@ -474,7 +495,7 @@ async function worker(id,ctrl){
   while(state==="running"){
     if(mode==="amount"&&burned>=targetBytes())return;
     try{
-      const res=await fetch(ENDPOINT,{signal:ctrl.signal,cache:"no-store"});
+      const res=await fetch(ENDPOINTS[id%ENDPOINTS.length](),{signal:ctrl.signal,cache:"no-store"});
       const reader=res.body.getReader();
       while(state==="running"){
         if(mode==="amount"&&burned>=targetBytes()){try{await reader.cancel();}catch(e){}return;}
@@ -486,7 +507,7 @@ async function worker(id,ctrl){
       try{await reader.cancel();}catch(e){}
     }catch(e){
       if(state!=="running")return;
-      await new Promise(r=>setTimeout(r,600));
+      await new Promise(r=>setTimeout(r,250));
     }
   }
 }
