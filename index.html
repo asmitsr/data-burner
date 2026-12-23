@@ -4,160 +4,594 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data Burner — ডাটা বার্নার</title>
-<meta name="description" content="Burn expiring or free internet data intentionally. Downloads and discards bytes; nothing is stored.">
+<meta name="description" content="Burn expiring, free or unlimited internet data intentionally. Downloads and discards bytes; nothing is stored.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0f0e;--card:#141a18;--line:#24302b;--txt:#eef5f1;--mut:#9db3a8;--acc:#16c784;--acc2:#0ea371;--red:#ef4444;--amber:#f5b83d}
-*{box-sizing:border-box;margin:0}
-body{background:radial-gradient(900px 500px at 50% -10%,#123528 0,var(--bg) 55%);color:var(--txt);font-family:Inter,"Hind Siliguri",sans-serif;min-height:100vh;padding:20px 16px 40px}
+:root{
+  --bg:#070b0a;--glass:rgba(255,255,255,.045);--glass2:rgba(255,255,255,.07);
+  --line:rgba(255,255,255,.1);--txt:#eef6f2;--mut:#9db3a8;
+  --acc:#16c784;--acc2:#0ea371;--cyan:#22d3ee;--red:#ef4444;--amber:#f5b83d;
+  --r:20px;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{
+  background:
+    radial-gradient(700px 420px at 15% -5%,rgba(22,199,132,.22),transparent 60%),
+    radial-gradient(650px 420px at 90% 0%,rgba(34,211,238,.14),transparent 60%),
+    radial-gradient(800px 600px at 50% 115%,rgba(245,120,40,.12),transparent 60%),
+    var(--bg);
+  color:var(--txt);font-family:Inter,"Hind Siliguri",sans-serif;
+  min-height:100vh;padding:22px 16px 44px;
+}
 .bn{font-family:"Hind Siliguri",Inter,sans-serif;letter-spacing:0}
-main{max-width:560px;margin:0 auto}
-header{text-align:center;margin:18px 0 20px}
-.flame{font-size:44px;line-height:1}
-h1{font-size:clamp(30px,7vw,42px);font-weight:800;letter-spacing:-.02em;margin-top:8px}
-h1 .bn{font-weight:700;font-size:.92em}
-.sub{color:var(--mut);font-size:16px;margin-top:6px}
-.warn{background:#2a2110;border:1px solid #5a4718;color:#f3d48a;border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.55;margin-bottom:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
-.label{color:var(--mut);font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
-.label .bn{text-transform:none;letter-spacing:0;font-size:16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button{font:inherit;cursor:pointer}
-.opt{background:#0f1513;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:19px;font-weight:700;transition:.15s}
-.opt:hover{border-color:var(--acc2)}
-.opt.on{background:var(--acc);border-color:var(--acc);color:#04150d}
-.opt:disabled{opacity:.45;cursor:not-allowed}
-#toggle{width:100%;margin-top:14px;border:0;border-radius:14px;padding:18px;font-size:21px;font-weight:800;background:var(--acc);color:#04150d}
-#toggle.stop{background:var(--red);color:#fff}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#0f1513;border:1px solid var(--line);border-radius:14px;padding:14px}
-.stat small{color:var(--mut);font-size:14px;font-weight:600;display:block}
-.stat small .bn{font-size:15px}
-.stat b{font-size:clamp(24px,6vw,32px);font-weight:800;font-variant-numeric:tabular-nums}
-.stat b span{font-size:15px;color:var(--mut);font-weight:600}
-.bar{height:10px;background:#0f1513;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:16px}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .3s}
-.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:15px;margin-top:8px;font-variant-numeric:tabular-nums}
-#log{background:#070a09;border:1px solid var(--line);border-radius:14px;padding:12px 14px;height:132px;overflow-y:auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.7;color:#7ee2b8;white-space:pre-wrap;word-break:break-all}
-footer{color:var(--mut);font-size:15px;line-height:1.6;text-align:center}
+main{max-width:600px;margin:0 auto}
+header{text-align:center;margin:10px 0 20px}
+.flame{width:64px;height:64px;margin:0 auto;filter:drop-shadow(0 6px 22px rgba(245,120,40,.55));animation:flick 2.2s ease-in-out infinite;transform-origin:50% 85%}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-1.2deg)}50%{transform:scale(1.06) rotate(1.2deg)}}
+h1{font-size:clamp(32px,8vw,44px);font-weight:800;letter-spacing:-.02em;margin-top:10px;
+  background:linear-gradient(92deg,#fff,#a7f3d0 55%,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .bn{font-weight:700;font-size:.9em}
+.sub{color:var(--mut);font-size:16px;margin-top:6px;line-height:1.55}
+.card{
+  background:var(--glass);border:1px solid var(--line);border-radius:var(--r);
+  padding:18px;margin-bottom:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 14px 40px rgba(0,0,0,.35);
+}
+.warn{background:rgba(245,184,61,.09);border:1px solid rgba(245,184,61,.35);color:#f3d48a;
+  border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.6;margin-bottom:16px}
+.label{color:var(--mut);font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin:4px 0 12px}
+.label .bn{text-transform:none;letter-spacing:0;font-size:16px;font-weight:600}
+button{font:inherit;cursor:pointer;color:inherit}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(0,0,0,.35);border:1px solid var(--line);
+  border-radius:14px;padding:5px;margin-bottom:16px}
+.tab{border:0;background:transparent;border-radius:10px;padding:12px;font-size:17px;font-weight:700;color:var(--mut);transition:.2s}
+.tab.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04150d;box-shadow:0 6px 18px rgba(22,199,132,.35)}
+.tab:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.opt{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:13px;padding:15px 6px;
+  font-size:18px;font-weight:700;transition:.15s;font-variant-numeric:tabular-nums}
+.opt:hover{border-color:var(--acc2);transform:translateY(-1px)}
+.opt.on{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:#04150d;
+  box-shadow:0 8px 22px rgba(22,199,132,.35)}
+.opt:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.custom{display:flex;gap:9px;margin-top:11px}
+.custom input{flex:1;min-width:0;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:13px;
+  padding:13px 15px;color:var(--txt);font:inherit;font-size:18px;font-weight:600;outline:none}
+.custom input:focus{border-color:var(--acc)}
+.custom input:disabled{opacity:.45}
+.unit{display:flex;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:13px;padding:4px;gap:4px}
+.unit button{border:0;background:transparent;border-radius:9px;padding:0 15px;font-weight:700;font-size:16px;color:var(--mut)}
+.unit button.on{background:var(--glass2);color:var(--txt)}
+.unit button:disabled{opacity:.45;cursor:not-allowed}
+.row2{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:end;margin-top:18px}
+.streams{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.streams .opt{padding:11px 4px;font-size:16px}
+#dots{display:flex;gap:7px;flex-wrap:wrap;padding-bottom:13px;min-height:23px}
+.dot{width:11px;height:11px;border-radius:50%;background:#2a3833;transition:.25s}
+.dot.live{background:var(--acc);box-shadow:0 0 10px var(--acc);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.35)}}
+.actions{display:flex;gap:10px;margin-top:18px}
+#startBtn{flex:2;border:0;border-radius:15px;padding:18px;font-size:20px;font-weight:800;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04150d;
+  box-shadow:0 12px 30px rgba(22,199,132,.35);transition:.2s}
+#startBtn:active{transform:scale(.985)}
+#startBtn.stop{background:linear-gradient(135deg,#f87171,var(--red));color:#fff;box-shadow:0 12px 30px rgba(239,68,68,.35)}
+#pauseBtn{flex:1;border:1px solid var(--line);border-radius:15px;padding:18px;font-size:18px;font-weight:700;
+  background:var(--glass2);display:none}
+#pauseBtn.show{display:block}
+.hero{display:flex;flex-direction:column;align-items:center;padding-top:6px}
+.ringWrap{position:relative;width:216px;height:216px}
+.ringWrap svg{transform:rotate(-90deg)}
+.ringBg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:13}
+.ringFg{fill:none;stroke:url(#grad);stroke-width:13;stroke-linecap:round;transition:stroke-dashoffset .35s ease}
+.ringWrap.done .ringFg{stroke:var(--acc);filter:drop-shadow(0 0 14px rgba(22,199,132,.8))}
+.ringCenter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#burnedBig{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05}
+#burnedBig span{font-size:18px;color:var(--mut);font-weight:700}
+#ringPct{color:var(--acc);font-size:19px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums}
+#ringSub{color:var(--mut);font-size:15px;margin-top:2px}
+#doneMsg{display:none;margin-top:14px;background:rgba(22,199,132,.13);border:1px solid rgba(22,199,132,.45);
+  color:#a7f3d0;border-radius:13px;padding:12px 16px;font-size:17px;font-weight:600;text-align:center;line-height:1.5}
+#doneMsg.show{display:block;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;width:100%}
+.stat{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:15px;padding:14px}
+.stat small{color:var(--mut);font-size:13px;font-weight:700;letter-spacing:.06em;display:block}
+.stat small .bn{font-size:15px;letter-spacing:0}
+.stat b{font-size:clamp(23px,6vw,30px);font-weight:800;font-variant-numeric:tabular-nums}
+.stat b span{font-size:14px;color:var(--mut);font-weight:600}
+.unitRow{display:flex;justify-content:space-between;align-items:center;margin-top:16px;width:100%}
+.unitRow .meta{color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+#graph{width:100%;height:150px;display:block;margin-top:12px;background:rgba(0,0,0,.3);
+  border:1px solid var(--line);border-radius:15px}
+#copyBtn{width:100%;margin-top:14px;border:1px solid rgba(34,211,238,.45);background:rgba(34,211,238,.1);
+  color:#a5f3fc;border-radius:14px;padding:15px;font-size:17px;font-weight:700;display:none}
+#copyBtn.show{display:block}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.info .stat b{font-size:20px}
+.histHead{display:flex;justify-content:space-between;align-items:center}
+#clearBtn{border:1px solid var(--line);background:transparent;border-radius:10px;padding:8px 13px;
+  font-size:15px;font-weight:600;color:var(--mut)}
+#allTime{font-size:17px;margin-bottom:10px}
+#allTime b{color:var(--acc);font-variant-numeric:tabular-nums}
+.histItem{display:flex;justify-content:space-between;gap:10px;padding:11px 2px;border-top:1px solid var(--line);
+  font-size:16px;font-variant-numeric:tabular-nums}
+.histItem .when{color:var(--mut)}
+.histItem .amt{font-weight:800}
+.histItem .avg{color:var(--mut)}
+.empty{color:var(--mut);font-size:16px;padding:8px 0 2px}
+footer{color:var(--mut);font-size:15px;line-height:1.65;text-align:center;padding:0 6px}
+@media(max-width:420px){.grid{grid-template-columns:repeat(3,1fr)}.opt{font-size:16px;padding:13px 4px}}
 </style>
 </head>
 <body>
 <main>
 <header>
-<div class="flame">🔥</div>
+<svg class="flame" viewBox="0 0 64 64" aria-hidden="true">
+<defs><linearGradient id="fg" x1="0" y1="1" x2="0" y2="0">
+<stop offset="0" stop-color="#f97316"/><stop offset=".55" stop-color="#fbbf24"/><stop offset="1" stop-color="#fde68a"/>
+</linearGradient></defs>
+<path fill="url(#fg)" d="M32 3c3 9-3 13-7 18-3.4 4.3-6 8.4-6 14a13 13 0 0 0 26 0c0-4-1.6-7.3-3.6-10.4-.9 2-2.3 3.7-4.2 4.9C38.6 20.6 37.5 10.5 32 3zM32 57a8.5 8.5 0 0 1-8.5-8.5c0-3.4 1.9-5.9 3.9-8.5C29.3 37.5 31 35.4 32 32c1 3.4 2.7 5.5 4.6 8 2 2.6 3.9 5.1 3.9 8.5A8.5 8.5 0 0 1 32 57z"/>
+</svg>
 <h1>Data Burner <span class="bn">· ডাটা বার্নার</span></h1>
-<p class="sub bn">মেয়াদ শেষ হতে যাওয়া বা ফ্রি ডাটা ইচ্ছা করে শেষ করুন — কিছুই সেভ হয় না।</p>
+<p class="sub bn">মেয়াদ শেষ হতে যাওয়া, ফ্রি বা আনলিমিটেড ডাটা ইচ্ছা করে শেষ করুন — কিছুই সেভ হয় না।</p>
 </header>
 
-<div class="warn bn">⚠️ শুধু ফ্রি বা মেয়াদ শেষ হতে যাওয়া ডাটায় ব্যবহার করুন। অপারেটর ডাটার জন্য টাকা কাটলে ব্যালান্স শেষ হতে পারে, আর Wi-Fi-তে মাসের সীমা (FUP) থাকলে সীমা পার হলে স্পিড কমে যেতে পারে।</div>
+<div class="warn bn">⚠️ শুধু ফ্রি, মেয়াদ শেষ হতে যাওয়া বা আনলিমিটেড ডাটায় ব্যবহার করুন। অন্য connection-এ অপারেটর ডাটার জন্য টাকা কাটলে ব্যালান্স শেষ হতে পারে, আর Wi-Fi-তে মাসের সীমা (FUP) থাকলে সীমা পার হলে স্পিড কমে যেতে পারে।</div>
 
 <section class="card">
+<div class="tabs" id="modeTabs">
+<button class="tab on" data-mode="amount"><span class="bn">পরিমাণ</span> · Amount</button>
+<button class="tab" data-mode="timer"><span class="bn">সময়</span> · Timer</button>
+</div>
+
+<div id="amountBox">
 <div class="label"><span class="bn">কতটা শেষ করবেন</span> · Target amount</div>
-<div class="grid" id="opts"></div>
-<button id="toggle"><span class="bn">শুরু করুন</span> · Start burning</button>
+<div class="grid" id="amountOpts"></div>
+<div class="custom">
+<input id="customAmt" type="number" inputmode="decimal" min="0" placeholder="নিজের পরিমাণ · Custom">
+<div class="unit" id="customUnit">
+<button data-u="MB" class="on">MB</button><button data-u="GB">GB</button>
+</div>
+</div>
+</div>
+
+<div id="timerBox" hidden>
+<div class="label"><span class="bn">কতক্ষণ চলবে</span> · Burn duration</div>
+<div class="grid" id="timerOpts"></div>
+<div class="custom">
+<input id="customMin" type="number" inputmode="decimal" min="0" placeholder="নিজের সময় (মিনিট) · Custom minutes">
+</div>
+</div>
+
+<div class="row2">
+<div>
+<div class="label"><span class="bn">সংযোগ</span> · Streams (Turbo)</div>
+<div class="streams" id="streamOpts"></div>
+</div>
+<div id="dots" aria-hidden="true"></div>
+</div>
+
+<div class="actions">
+<button id="startBtn"><span class="bn">শুরু করুন</span> · Start burning</button>
+<button id="pauseBtn"><span class="bn">বিরতি</span> · Pause</button>
+</div>
 </section>
 
-<section class="card">
+<section class="card hero">
+<div class="ringWrap" id="ringWrap">
+<svg width="216" height="216" viewBox="0 0 216 216">
+<defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#16c784"/><stop offset="1" stop-color="#22d3ee"/>
+</linearGradient></defs>
+<circle class="ringBg" cx="108" cy="108" r="96"></circle>
+<circle class="ringFg" id="ringFg" cx="108" cy="108" r="96"></circle>
+</svg>
+<div class="ringCenter">
+<div id="burnedBig">0 <span>MB</span></div>
+<div id="ringPct">0%</div>
+<div id="ringSub" class="bn">শেষ হয়েছে</div>
+</div>
+</div>
+<div id="doneMsg" class="bn"></div>
+
 <div class="stats">
 <div class="stat"><small><span class="bn">গতি</span> · SPEED</small><b id="speed">0.0 <span>Mbps</span></b></div>
-<div class="stat"><small><span class="bn">সর্বোচ্চ গতি</span> · PEAK</small><b id="peak">0.0 <span>Mbps</span></b></div>
-<div class="stat"><small><span class="bn">শেষ হয়েছে</span> · BURNED</small><b id="burned">0 <span>MB</span></b></div>
+<div class="stat"><small><span class="bn">সর্বোচ্চ</span> · PEAK</small><b id="peak">0.0 <span>Mbps</span></b></div>
+<div class="stat"><small><span class="bn">গড় গতি</span> · AVERAGE</small><b id="avg">0.0 <span>Mbps</span></b></div>
 <div class="stat"><small><span class="bn">সময়</span> · ELAPSED</small><b id="elapsed">0<span>s</span></b></div>
 </div>
-<div class="bar"><i id="fill"></i></div>
-<div class="meta"><span id="pct">—</span><span id="eta"></span></div>
+
+<div class="unitRow">
+<span class="meta" id="eta"></span>
+<div class="unit" id="speedUnit">
+<button data-u="Mbps" class="on">Mbps</button><button data-u="MBs">MB/s</button>
+</div>
+</div>
+<canvas id="graph"></canvas>
+<button id="copyBtn" class="bn">সারাংশ কপি করুন · Copy summary</button>
 </section>
 
 <section class="card">
-<div class="label"><span class="bn">লগ</span> · Log</div>
-<div id="log"></div>
+<div class="label"><span class="bn">আপনার connection</span> · Connection info</div>
+<div class="info">
+<div class="stat"><small><span class="bn">ধরন</span> · TYPE</small><b id="connType">—</b></div>
+<div class="stat"><small><span class="bn">আনুমানিক গতি</span> · EST. DOWNLINK</small><b id="connDown">—</b></div>
+</div>
 </section>
 
-<footer class="bn">Cloudflare-এর পাবলিক speed-test সার্ভার থেকে 4টি সংযোগে ডাটা টেনে সাথে সাথে ফেলে দেওয়া হয়। ফোনে কিছুই জমা থাকে না, কোনো tracking নেই।</footer>
+<section class="card">
+<div class="histHead">
+<div class="label" style="margin:0"><span class="bn">ইতিহাস</span> · History</div>
+<button id="clearBtn" class="bn">মুছুন · Clear</button>
+</div>
+<p id="allTime" class="bn" style="margin-top:12px">সব মিলিয়ে শেষ করেছেন: <b>0 MB</b></p>
+<div id="histList"></div>
+</section>
+
+<footer class="bn">Cloudflare-এর পাবলিক speed-test সার্ভার থেকে ডাটা টেনে সাথে সাথে ফেলে দেওয়া হয়। ফোনে কিছুই জমা থাকে না, কোনো tracking নেই। ইতিহাস শুধু এই browser-এই থাকে।</footer>
 </main>
 
 <script>
+"use strict";
 const $=id=>document.getElementById(id);
-const TARGETS=[["100 MB",100e6],["500 MB",500e6],["1 GB",1e9],["5 GB",5e9],["10 GB",10e9],["Unlimited",Infinity]];
-const URL_="https://speed.cloudflare.com/__down?bytes=50000000";
-let target=1e9,running=false,ctrl=null,burned=0,peak=0,startAt=0,lastBytes=0,lastAt=0,speed=0,timer=null;
+const ENDPOINT="https://speed.cloudflare.com/__down?bytes=50000000";
+const AMOUNTS=[["100 MB",100e6],["500 MB",500e6],["1 GB",1e9],["5 GB",5e9],["10 GB",10e9],["Unlimited",Infinity]];
+const TIMERS=[["1 min",60],["5 min",300],["10 min",600],["30 min",1800],["1 hour",3600],["Unlimited",Infinity]];
+const STREAM_COUNTS=[2,4,8,16];
+const CIRC=2*Math.PI*96;
 
-TARGETS.forEach(([name,val])=>{
-  const b=document.createElement("button");
-  b.className="opt"+(val===target?" on":"");b.textContent=name;
-  b.onclick=()=>{if(running)return;target=val;document.querySelectorAll(".opt").forEach(x=>x.classList.remove("on"));b.classList.add("on");render();};
-  $("opts").appendChild(b);
+let mode="amount",presetAmt=1e9,presetSec=300,customUnit="MB",streamCount=4,speedUnit="Mbps";
+let state="idle"; // idle | running | paused
+let burned=0,peak=0,speed=0,lastBytes=0,lastAt=0;
+let accumMs=0,segmentStart=0,tickTimer=null,graphTick=0;
+let controllers=[],lastSeen=[],points=[],wakeLock=null,lastSession=null;
+
+/* ---------- formatting ---------- */
+const fmtBytes=b=>b>=1e9?(b/1e9).toFixed(2)+' <span>GB</span>':(b/1e6).toFixed(1)+' <span>MB</span>';
+const fmtBytesTxt=b=>b>=1e9?(b/1e9).toFixed(2)+" GB":(b/1e6).toFixed(1)+" MB";
+function fmtTime(s){s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+  return h?h+"h "+m+"m":m?m+"m "+x+"s":x+"s";}
+const spdVal=mbps=>speedUnit==="Mbps"?mbps:mbps/8;
+const spdName=()=>speedUnit==="Mbps"?"Mbps":"MB/s";
+const fmtSpd=mbps=>spdVal(mbps).toFixed(1)+' <span>'+spdName()+'</span>';
+const elapsedSec=()=> (accumMs+(state==="running"?Date.now()-segmentStart:0))/1000;
+
+/* ---------- targets ---------- */
+function targetBytes(){
+  const v=parseFloat($("customAmt").value);
+  if(v>0)return v*(customUnit==="GB"?1e9:1e6);
+  return presetAmt;
+}
+function targetSeconds(){
+  const v=parseFloat($("customMin").value);
+  if(v>0)return v*60;
+  return presetSec;
+}
+function progress(){ // 0..1, or null for unlimited
+  if(mode==="amount"){const t=targetBytes();return isFinite(t)?Math.min(1,burned/t):null;}
+  const t=targetSeconds();return isFinite(t)?Math.min(1,elapsedSec()/t):null;
+}
+
+/* ---------- option builders ---------- */
+function buildOpts(el,items,get,set){
+  el.innerHTML="";
+  items.forEach(([name,val])=>{
+    const b=document.createElement("button");
+    b.className="opt"+(val===get()?" on":"");b.textContent=name;b.dataset.val=val;
+    b.onclick=()=>{if(state!=="idle")return;set(val);
+      el.querySelectorAll(".opt").forEach(x=>x.classList.toggle("on",x===b));render();};
+    el.appendChild(b);
+  });
+}
+buildOpts($("amountOpts"),AMOUNTS,()=>presetAmt,v=>{presetAmt=v;$("customAmt").value="";});
+buildOpts($("timerOpts"),TIMERS,()=>presetSec,v=>{presetSec=v;$("customMin").value="";});
+buildOpts($("streamOpts"),STREAM_COUNTS.map(n=>[n+"×",n]),()=>streamCount,v=>{streamCount=v;drawDots();});
+
+$("modeTabs").querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+  if(state!=="idle")return;
+  mode=t.dataset.mode;
+  $("modeTabs").querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));
+  $("amountBox").hidden=mode!=="amount";
+  $("timerBox").hidden=mode!=="timer";
+  render();
+});
+$("customAmt").addEventListener("input",()=>{
+  if(parseFloat($("customAmt").value)>0)
+    $("amountOpts").querySelectorAll(".opt").forEach(x=>x.classList.remove("on"));
+  render();
+});
+$("customMin").addEventListener("input",()=>{
+  if(parseFloat($("customMin").value)>0)
+    $("timerOpts").querySelectorAll(".opt").forEach(x=>x.classList.remove("on"));
+  render();
+});
+$("customUnit").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  customUnit=b.dataset.u;
+  $("customUnit").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+  render();
+});
+$("speedUnit").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  speedUnit=b.dataset.u;
+  $("speedUnit").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+  render();drawGraph();
 });
 
-function log(msg){
-  const el=$("log"),t=new Date().toLocaleTimeString("en-GB");
-  el.textContent+=`[${t}] ${msg}\n`;
-  el.scrollTop=el.scrollHeight;
+function drawDots(){
+  const d=$("dots");d.innerHTML="";
+  for(let i=0;i<streamCount;i++){const s=document.createElement("span");s.className="dot";d.appendChild(s);}
 }
-function fmtTime(s){s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
-  return h?`${h}h ${m}m`:m?`${m}m ${x}s`:`${x}s`;}
+drawDots();
+
+/* ---------- connection info ---------- */
+function connInfo(){
+  const c=navigator.connection;
+  if(!c){$("connType").textContent="—";$("connDown").textContent="—";return;}
+  const typeMap={wifi:"Wi-Fi",cellular:"Mobile data",ethernet:"Ethernet",bluetooth:"Bluetooth",wimax:"WiMAX",none:"Offline",unknown:"—",other:"—"};
+  let t=typeMap[c.type]||"—";
+  if(c.effectiveType)t+=(t==="—"?"":" · ")+c.effectiveType.toUpperCase();
+  $("connType").textContent=t;
+  $("connDown").innerHTML=c.downlink?c.downlink+' <span>Mbps</span>':"—";
+}
+connInfo();
+if(navigator.connection&&navigator.connection.addEventListener)
+  navigator.connection.addEventListener("change",connInfo);
+
+/* ---------- history ---------- */
+const HKEY="dataBurnerHistory",TKEY="dataBurnerAllTime";
+const loadHist=()=>{try{return JSON.parse(localStorage.getItem(HKEY))||[]}catch(e){return[]}};
+const loadTotal=()=>{try{return parseFloat(localStorage.getItem(TKEY))||0}catch(e){return 0}};
+function renderHistory(){
+  $("allTime").innerHTML='সব মিলিয়ে শেষ করেছেন: <b>'+fmtBytesTxt(loadTotal())+'</b>';
+  const h=loadHist(),list=$("histList");
+  if(!h.length){list.innerHTML='<p class="empty bn">এখনো কোনো session নেই।</p>';return;}
+  list.innerHTML=h.map(s=>{
+    const d=new Date(s.at);
+    const when=d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})+" "+
+               d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+    return '<div class="histItem"><span class="when">'+when+'</span>'+
+           '<span class="amt">'+fmtBytesTxt(s.bytes)+'</span>'+
+           '<span class="avg">avg '+s.avg.toFixed(1)+' Mbps</span></div>';
+  }).join("");
+}
+function saveSession(bytes,secs,avg){
+  if(bytes<=0)return;
+  const h=loadHist();
+  h.unshift({at:Date.now(),bytes:Math.round(bytes),secs:Math.round(secs),avg:avg});
+  try{
+    localStorage.setItem(HKEY,JSON.stringify(h.slice(0,20)));
+    localStorage.setItem(TKEY,String(loadTotal()+bytes));
+  }catch(e){}
+  renderHistory();
+}
+$("clearBtn").onclick=()=>{
+  try{localStorage.removeItem(HKEY);localStorage.removeItem(TKEY);}catch(e){}
+  renderHistory();
+};
+renderHistory();
+
+/* ---------- graph ---------- */
+const cv=$("graph"),ctx=cv.getContext("2d");
+function drawGraph(){
+  const dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+  if(!w)return;
+  if(cv.width!==w*dpr){cv.width=w*dpr;cv.height=h*dpr;}
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+  const padL=44,padR=10,padT=12,padB=8,iw=w-padL-padR,ih=h-padT-padB;
+  const maxV=Math.max(10,peak*1.15,...points.map(p=>p*1.15));
+  ctx.font="11px Inter,sans-serif";ctx.fillStyle="#9db3a8";ctx.textAlign="right";
+  for(let i=0;i<=3;i++){
+    const y=padT+ih-(ih*i/3);
+    ctx.strokeStyle="rgba(255,255,255,.07)";ctx.beginPath();
+    ctx.moveTo(padL,y);ctx.lineTo(w-padR,y);ctx.stroke();
+    ctx.fillText(spdVal(maxV*i/3).toFixed(0),padL-6,y+4);
+  }
+  ctx.textAlign="left";ctx.fillText(spdName(),6,padT+2);
+  if(points.length<2)return;
+  const X=i=>padL+iw*i/(Math.max(points.length,60)-1);
+  const Y=v=>padT+ih-(v/maxV)*ih;
+  // gradient fill
+  const g=ctx.createLinearGradient(0,padT,0,h);
+  g.addColorStop(0,"rgba(22,199,132,.45)");g.addColorStop(1,"rgba(34,211,238,.02)");
+  ctx.beginPath();ctx.moveTo(X(0),Y(points[0]));
+  for(let i=1;i<points.length;i++){
+    const mx=(X(i-1)+X(i))/2,my=(Y(points[i-1])+Y(points[i]))/2;
+    ctx.quadraticCurveTo(X(i-1),Y(points[i-1]),mx,my);
+  }
+  ctx.lineTo(X(points.length-1),Y(points[points.length-1]));
+  ctx.lineTo(X(points.length-1),padT+ih);ctx.lineTo(X(0),padT+ih);ctx.closePath();
+  ctx.fillStyle=g;ctx.fill();
+  // line
+  const lg=ctx.createLinearGradient(padL,0,w-padR,0);
+  lg.addColorStop(0,"#16c784");lg.addColorStop(1,"#22d3ee");
+  ctx.beginPath();ctx.moveTo(X(0),Y(points[0]));
+  for(let i=1;i<points.length;i++){
+    const mx=(X(i-1)+X(i))/2,my=(Y(points[i-1])+Y(points[i]))/2;
+    ctx.quadraticCurveTo(X(i-1),Y(points[i-1]),mx,my);
+  }
+  ctx.lineTo(X(points.length-1),Y(points[points.length-1]));
+  ctx.strokeStyle=lg;ctx.lineWidth=2.4;ctx.lineJoin="round";ctx.stroke();
+  // peak marker
+  let pi=0;points.forEach((p,i)=>{if(p>points[pi])pi=i;});
+  ctx.beginPath();ctx.arc(X(pi),Y(points[pi]),4,0,Math.PI*2);
+  ctx.fillStyle="#fbbf24";ctx.fill();
+  ctx.strokeStyle="rgba(0,0,0,.5)";ctx.lineWidth=1.5;ctx.stroke();
+  ctx.fillStyle="#fbbf24";ctx.textAlign=pi>points.length-8?"right":"left";
+  ctx.fillText("peak "+spdVal(points[pi]).toFixed(0),X(pi)+(pi>points.length-8?-8:8),Y(points[pi])-8);
+}
+window.addEventListener("resize",drawGraph);
+
+/* ---------- render ---------- */
 function render(){
-  $("speed").innerHTML=speed.toFixed(1)+' <span>Mbps</span>';
-  $("peak").innerHTML=peak.toFixed(1)+' <span>Mbps</span>';
-  $("burned").innerHTML=burned>=1e9?(burned/1e9).toFixed(2)+' <span>GB</span>':(burned/1e6).toFixed(1)+' <span>MB</span>';
-  const el=running?(Date.now()-startAt)/1000:0;
-  $("elapsed").innerHTML=fmtTime(el).replace(/([hms])/g,'<span>$1</span>');
-  if(isFinite(target)){
-    const p=Math.min(100,burned/target*100);
-    $("fill").style.width=p+"%";$("pct").textContent=p.toFixed(1)+"%";
-    const remain=target-burned,rate=speed*1e6/8;
-    $("eta").textContent=running&&rate>0&&remain>0?"ETA "+fmtTime(remain/rate):"";
-  }else{$("fill").style.width=running?"100%":"0";$("pct").textContent="Unlimited";$("eta").textContent="";}
+  $("speed").innerHTML=fmtSpd(speed);
+  $("peak").innerHTML=fmtSpd(peak);
+  const el=elapsedSec(),avg=el>0?burned*8/el/1e6:0;
+  $("avg").innerHTML=fmtSpd(avg);
+  $("elapsed").innerHTML=fmtTime(el).replace(/([hms])/g,"<span>$1</span>");
+  $("burnedBig").innerHTML=fmtBytes(burned);
+  const p=progress();
+  if(p===null){
+    $("ringFg").style.strokeDasharray=CIRC;
+    $("ringFg").style.strokeDashoffset=state==="idle"?CIRC:0;
+    $("ringPct").textContent="∞";
+    $("ringSub").textContent=mode==="amount"?"আনলিমিটেড চলছে":"সময় আনলিমিটেড";
+    $("eta").textContent="";
+  }else{
+    $("ringFg").style.strokeDasharray=CIRC;
+    $("ringFg").style.strokeDashoffset=CIRC*(1-p);
+    $("ringPct").textContent=(p*100).toFixed(1)+"%";
+    if(mode==="amount"){
+      const t=targetBytes();
+      $("ringSub").textContent="লক্ষ্য "+fmtBytesTxt(t);
+      const rate=speed*1e6/8,remain=t-burned;
+      $("eta").textContent=state==="running"&&rate>0&&remain>0?"বাকি প্রায় "+fmtTime(remain/rate):"";
+    }else{
+      const remain=targetSeconds()-el;
+      $("ringSub").textContent="বাকি "+fmtTime(remain);
+      $("eta").textContent=state!=="idle"?"শেষ হতে বাকি "+fmtTime(remain):"";
+    }
+  }
+  // stream dots
+  const now=Date.now(),dots=$("dots").children;
+  for(let i=0;i<dots.length;i++)
+    dots[i].classList.toggle("live",state==="running"&&now-(lastSeen[i]||0)<1600);
 }
-async function worker(id){
-  while(running&&burned<target){
+
+/* ---------- wake lock ---------- */
+async function lockScreen(){
+  try{if("wakeLock" in navigator)wakeLock=await navigator.wakeLock.request("screen");}catch(e){}
+}
+function unlockScreen(){if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null;}}
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="visible"&&state==="running")lockScreen();
+});
+
+/* ---------- burn engine ---------- */
+async function worker(id,ctrl){
+  while(state==="running"){
+    if(mode==="amount"&&burned>=targetBytes())return;
     try{
-      const res=await fetch(URL_,{signal:ctrl.signal,cache:"no-store"});
+      const res=await fetch(ENDPOINT,{signal:ctrl.signal,cache:"no-store"});
       const reader=res.body.getReader();
-      while(running&&burned<target){
+      while(state==="running"){
+        if(mode==="amount"&&burned>=targetBytes()){try{await reader.cancel();}catch(e){}return;}
         const{done,value}=await reader.read();
         if(done)break;
         burned+=value.byteLength; // counted, then discarded
+        lastSeen[id]=Date.now();
       }
       try{await reader.cancel();}catch(e){}
     }catch(e){
-      if(!running)break;
-      log("stream "+id+" dropped, retrying…");
+      if(state!=="running")return;
       await new Promise(r=>setTimeout(r,600));
     }
   }
 }
+function spawnWorkers(){
+  controllers=[];lastSeen=new Array(streamCount).fill(0);
+  for(let i=0;i<streamCount;i++){
+    const c=new AbortController();controllers.push(c);worker(i,c);
+  }
+}
+function setControlsLocked(locked){
+  document.querySelectorAll(".opt,.tab").forEach(x=>x.disabled=locked);
+  $("customAmt").disabled=locked;$("customMin").disabled=locked;
+  $("customUnit").querySelectorAll("button").forEach(x=>x.disabled=locked);
+}
 function start(){
-  running=true;burned=0;peak=0;speed=0;lastBytes=0;
-  startAt=lastAt=Date.now();ctrl=new AbortController();
-  document.querySelectorAll(".opt").forEach(x=>x.disabled=true);
-  const t=$("toggle");t.classList.add("stop");t.innerHTML='<span class="bn">থামান</span> · Stop';
-  log("started · target = "+(isFinite(target)?(target/1e9>=1?target/1e9+" GB":target/1e6+" MB"):"Unlimited"));
-  log("endpoint = speed.cloudflare.com/__down · 4 streams");
-  timer=setInterval(()=>{
-    const now=Date.now(),dt=(now-lastAt)/1000;
-    if(dt>0){const inst=(burned-lastBytes)*8/dt/1e6;speed=speed?speed*.6+inst*.4:inst;peak=Math.max(peak,inst);}
-    lastBytes=burned;lastAt=now;render();
-    if(burned>=target)stop(true);
-  },250);
-  for(let i=1;i<=4;i++)worker(i);
+  state="running";burned=0;peak=0;speed=0;lastBytes=0;points=[];accumMs=0;
+  segmentStart=lastAt=Date.now();
+  $("doneMsg").classList.remove("show");
+  $("ringWrap").classList.remove("done");
+  $("copyBtn").classList.remove("show");
+  setControlsLocked(true);
+  const b=$("startBtn");b.classList.add("stop");
+  b.innerHTML='<span class="bn">থামান</span> · Stop';
+  const pb=$("pauseBtn");pb.classList.add("show");
+  pb.innerHTML='<span class="bn">বিরতি</span> · Pause';
+  drawDots();spawnWorkers();lockScreen();
+  tickTimer=setInterval(tick,250);
+  render();drawGraph();
+}
+function tick(){
+  const now=Date.now(),dt=(now-lastAt)/1000;
+  if(dt>0){
+    const inst=(burned-lastBytes)*8/dt/1e6;
+    speed=speed?speed*.55+inst*.45:inst;
+    peak=Math.max(peak,inst);
+  }
+  lastBytes=burned;lastAt=now;
+  if(++graphTick%2===0){points.push(speed);if(points.length>120)points.shift();drawGraph();}
+  render();
+  if(mode==="amount"&&burned>=targetBytes())finish(true);
+  else if(mode==="timer"&&elapsedSec()>=targetSeconds())finish(true);
+}
+function pause(){
+  if(state!=="running")return;
+  state="paused";accumMs+=Date.now()-segmentStart;
+  clearInterval(tickTimer);speed=0;
+  controllers.forEach(c=>c.abort());
+  unlockScreen();
+  $("pauseBtn").innerHTML='<span class="bn">আবার চালু</span> · Resume';
   render();
 }
-function stop(done){
-  if(!running)return;
-  running=false;clearInterval(timer);speed=0;
-  if(ctrl)ctrl.abort();
-  document.querySelectorAll(".opt").forEach(x=>x.disabled=false);
-  const t=$("toggle");t.classList.remove("stop");t.innerHTML='<span class="bn">শুরু করুন</span> · Start burning';
-  log((done?"target reached ✓ ":"stopped · ")+"total burned = "+(burned/1e9>=1?(burned/1e9).toFixed(2)+" GB":(burned/1e6).toFixed(1)+" MB"));
+function resume(){
+  if(state!=="paused")return;
+  state="running";segmentStart=lastAt=Date.now();lastBytes=burned;
+  $("pauseBtn").innerHTML='<span class="bn">বিরতি</span> · Pause';
+  spawnWorkers();lockScreen();
+  tickTimer=setInterval(tick,250);
   render();
 }
-$("toggle").onclick=()=>running?stop(false):start();
-log("ready — target বেছে Start চাপুন।");
-render();
+function finish(reached){
+  if(state==="idle")return;
+  if(state==="running")accumMs+=Date.now()-segmentStart;
+  state="idle";clearInterval(tickTimer);speed=0;
+  controllers.forEach(c=>c.abort());
+  unlockScreen();
+  const secs=accumMs/1000,avg=secs>0?burned*8/secs/1e6:0;
+  lastSession={bytes:burned,secs:secs,avg:avg,peak:peak,at:new Date()};
+  saveSession(burned,secs,avg);
+  setControlsLocked(false);
+  const b=$("startBtn");b.classList.remove("stop");
+  b.innerHTML='<span class="bn">শুরু করুন</span> · Start burning';
+  $("pauseBtn").classList.remove("show");
+  if(reached){
+    $("ringWrap").classList.add("done");
+    const m=$("doneMsg");
+    m.textContent="🎉 লক্ষ্য পূর্ণ! মোট "+fmtBytesTxt(burned)+" শেষ হয়েছে "+fmtTime(secs)+"-এ, গড় গতি "+avg.toFixed(1)+" Mbps।";
+    m.classList.add("show");
+    if(navigator.vibrate)navigator.vibrate([200,100,200,100,300]);
+  }
+  if(burned>0)$("copyBtn").classList.add("show");
+  render();drawGraph();
+}
+$("startBtn").onclick=()=>state==="idle"?start():finish(false);
+$("pauseBtn").onclick=()=>state==="running"?pause():resume();
+
+/* ---------- copy summary ---------- */
+$("copyBtn").onclick=async()=>{
+  if(!lastSession)return;
+  const s=lastSession;
+  const txt="🔥 Data Burner সারাংশ\n"+
+    "শেষ হয়েছে: "+fmtBytesTxt(s.bytes)+"\n"+
+    "সময়: "+fmtTime(s.secs)+"\n"+
+    "গড় গতি: "+s.avg.toFixed(1)+" Mbps · সর্বোচ্চ: "+s.peak.toFixed(1)+" Mbps\n"+
+    "তারিখ: "+s.at.toLocaleString("en-GB");
+  try{await navigator.clipboard.writeText(txt);}
+  catch(e){
+    const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);
+    ta.select();document.execCommand("copy");ta.remove();
+  }
+  const b=$("copyBtn"),old=b.innerHTML;
+  b.textContent="✓ কপি হয়েছে!";
+  setTimeout(()=>b.innerHTML=old,1800);
+};
+
+render();drawGraph();
 </script>
 </body>
 </html>
